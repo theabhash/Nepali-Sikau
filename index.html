@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepali learning games</title>
+<meta name="claude:search" content="A child-friendly game for learning Nepali: vowels (swar), consonants (vyanjan), colours, festivals and foods. Children hear each letter or word, trace letters with a finger on a chalk slate, and answer picture quizzes to earn stars and unlock short levels. Bright crimson, blue and marigold, like a school alphabet chart with prayer-flag bunting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful and warm, for a young child: big, bright, few words
+   IDEA a school chalk slate (paati) beside an alphabet chart, with prayer-flag bunting
+   PICTURE the slate where each letter, colour or picture appears, and where letters are traced
+   COLOUR white ground, Nepal crimson, flag blue, marigold accent, green-black slate in a wooden frame
+   TYPE Baloo 2 for Devanagari and Latin alike
+   LAYOUT one column up to 760px; topic cards 2-up on a phone, 3-up wider; slate on top, big answer tiles below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#11151f);--ink:light-dark(#24202c,#f5f2ea);--soft:light-dark(#6d6677,#b6b0c2);--card:light-dark(#ffffff,#1a2030);--line:light-dark(#efe4e6,#2d3547);--tint:light-dark(#fff4f5,#1d2333);--red:#c8102e;--blue:#1f3f99;--gold:#ffb703;--ok:#1f9d55;--slate:#24392f;--wood:#a8692f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.45 "Baloo 2","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--red);color:#fff}
+.hero .in{max-width:760px;margin:0 auto;padding:22px 16px 0}
+.hero h1{font-size:clamp(40px,10vw,56px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+.hero p{margin:4px 0 0;font-size:19px;opacity:.95}
+.hero .tot{float:right;background:#fff;color:var(--ink);border-radius:999px;padding:4px 14px 2px;font-weight:800;font-size:22px;display:flex;gap:6px;align-items:center;margin-top:6px}
+.hero>svg{display:block;width:100%;height:150px}
+h2{font-size:26px;line-height:1.15;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tc{display:flex;flex-direction:column;text-align:left;border:3px solid var(--c);background:var(--card);border-radius:22px;padding:12px 14px 14px;min-height:170px}
+.tc .g{font-size:46px;line-height:1.1;font-weight:800;color:var(--c);height:58px;display:flex;align-items:center;gap:6px}
+.tc b{font-size:26px;line-height:1.1}
+.tc span{color:var(--soft);font-size:17px}
+.tc .pb{margin-top:auto}
+.pb{height:14px;border-radius:9px;background:color-mix(in srgb,var(--c,var(--red)) 18%,transparent);overflow:hidden;margin-top:8px}
+.pb i{display:block;height:100%;background:var(--c,var(--red));border-radius:9px;transition:width .5s}
+.sc{font-size:16px;color:var(--soft);margin-top:4px;display:flex;align-items:center;gap:4px}
+.st{width:22px;height:22px;fill:color-mix(in srgb,var(--soft) 35%,transparent);flex:none}
+.st.on{fill:var(--gold)}
+.test{--c:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card))}
+.note{color:var(--soft);font-size:15px;margin-top:26px;border-top:2px dashed var(--line);padding-top:12px}
+.note button{border:2px solid var(--line);background:none;border-radius:999px;padding:6px 14px;font-size:15px;margin-top:6px;min-height:44px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px solid var(--line);margin-bottom:12px}
+.bar h1{font-size:24px;line-height:1.1;margin:0;flex:1}
+.bar .tot{font-weight:800;font-size:20px;display:flex;align-items:center;gap:4px}
+.back{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.back svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px 14px;margin-bottom:10px;min-height:76px}
+.lv .n{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:22px;flex:none}
+.lv .t{flex:1;font-size:26px;font-weight:700;line-height:1.15}
+.lv .t small{display:block;font-size:15px;font-weight:500;color:var(--soft)}
+.lv .s{display:flex}
+.lv[disabled]{opacity:.45;cursor:default}
+.lv.now{border-color:var(--c)}
+.slate{background:var(--slate);border:12px solid var(--wood);border-radius:24px;color:#fffbe6;text-align:center;padding:14px 12px 16px;box-shadow:inset 0 0 0 2px #0003,0 4px 0 #7a4a1f;position:relative}
+.big{font-size:clamp(110px,36vw,190px);line-height:1.15;font-weight:700}
+.mid{font-size:clamp(52px,14vw,80px);line-height:1.15;font-weight:700}
+.emo{font-size:clamp(90px,28vw,140px);line-height:1.15}
+.rom{font-size:28px;color:var(--gold);font-weight:700}
+.wd{font-size:24px;margin-top:4px}
+.blob{width:min(56vw,210px);aspect-ratio:1;border-radius:46% 54% 50% 50%/52% 46% 54% 48%;margin:6px auto;border:4px solid #fff8;box-shadow:0 6px 0 #0004}
+.desc{font-size:21px;line-height:1.35;margin:6px auto 0;max-width:30em;color:#fffbe6}
+.spk{position:absolute;right:10px;top:10px;width:58px;height:58px;border-radius:50%;border:0;background:var(--gold);color:#3a2600;display:grid;place-items:center;box-shadow:0 4px 0 #b97f00}
+.spk svg{width:30px;height:30px;fill:currentColor}
+.spk.c{position:static;margin:6px auto 0;width:76px;height:76px}
+.spk.c svg{width:40px;height:40px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btn{min-height:56px;padding:6px 22px;border-radius:999px;border:3px solid var(--line);background:var(--card);font-size:21px;font-weight:700}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 0 #8a0b20}
+.btn.sm{min-height:48px;font-size:18px;padding:4px 16px}
+.cnt{text-align:center;color:var(--soft);font-size:17px;margin:6px 0}
+.trace h3{font-size:22px;margin:18px 0 8px;text-align:center}
+.padw{position:relative;width:min(100%,320px);aspect-ratio:1;margin:0 auto;background:var(--slate);border:10px solid var(--wood);border-radius:22px;touch-action:none}
+.padw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:12px}
+.pmsg,.fb{text-align:center;font-size:22px;font-weight:700;min-height:34px;margin:8px 0 0}
+.good{color:var(--ok)}.try{color:#d35400}
+.qbar{height:16px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.qbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.qh{font-size:25px;text-align:center;margin:12px 0 10px;line-height:1.2}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{min-height:104px;border-radius:22px;border:3px solid var(--line);background:var(--card);box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px;line-height:1.1}
+.opt .L{font-size:64px;font-weight:700;line-height:1.2}
+.opt .R{font-size:36px;font-weight:700}
+.opt .W{font-size:34px;font-weight:700;line-height:1.2}
+.opt small{font-size:17px;color:var(--soft)}
+.opt .E{font-size:62px}
+.opt .sw{width:74px;height:74px;border-radius:50%;border:3px solid #8884}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));box-shadow:0 5px 0 var(--ok)}
+.opt.no{opacity:.4;animation:shake .35s}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.done{text-align:center;padding-top:12vh}
+.done .stars{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.done .stars .st{width:min(26vw,110px);height:min(26vw,110px);animation:pop .5s backwards}
+.done .stars .st:nth-child(2){animation-delay:.25s}.done .stars .st:nth-child(3){animation-delay:.5s}
+.done h1{font-size:clamp(36px,9vw,52px);line-height:1.05;margin:6px 0}
+.done p{font-size:20px;color:var(--soft);margin:4px 0}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><div class="wrap"><h2>नेपाली सिकौं! Loading…</h2></div></main>
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- content ---------- */
+const L=(t,r,w,we,e,say)=>({t,r,w,we,e:e||'',say});
+const VOW=[L('अ','a','अनार','pomegranate','🍎'),L('आ','aa','आमा','mother','👩'),L('इ','i','इनार','water well',''),L('ई','ii','ईश्वर','god','🙏'),
+L('उ','u','उखु','sugarcane','🎋'),L('ऊ','uu','ऊन','wool','🧶'),L('ऋ','ri','ऋषि','wise sage','🧘'),L('ए','e','एक','one','1️⃣'),
+L('ऐ','ai','ऐना','mirror','🪞'),L('ओ','o','ओखर','walnut','🌰'),L('औ','au','औषधि','medicine','💊'),L('अं','am','अंगुर','grapes','🍇'),L('अः','ah','','','','अह')];
+const CON=[L('क','ka','कमल','lotus','🌸'),L('ख','kha','खरायो','rabbit','🐇'),L('ग','ga','गमला','flower pot','🪴'),L('घ','gha','घर','house','🏠'),L('ङ','nga','','',''),
+L('च','cha','चरा','bird','🐦'),L('छ','chha','छाता','umbrella','☂️'),L('ज','ja','जहाज','aeroplane','✈️'),L('झ','jha','झण्डा','flag','🚩'),L('ञ','yna','','',''),
+L('ट','ṭa','टपरी','leaf plate','🍃'),L('ठ','ṭha','ठेला','cart','🛒'),L('ड','ḍa','डमरु','little drum','🥁'),L('ढ','ḍha','ढकनी','lid',''),L('ण','ṇa','','',''),
+L('त','ta','तराजु','scales','⚖️'),L('थ','tha','थर्मस','flask',''),L('द','da','दमकल','fire engine','🚒'),L('ध','dha','धनुष','bow','🏹'),L('न','na','नरिवल','coconut','🥥'),
+L('प','pa','परेवा','pigeon','🕊️'),L('फ','pha','फलफूल','fruit','🍇'),L('ब','ba','बाख्रा','goat','🐐'),L('भ','bha','भ्यागुतो','frog','🐸'),L('म','ma','मकल','fire pot','🔥'),
+L('य','ya','यज्ञ','fire prayer',''),L('र','ra','रथ','chariot',''),L('ल','la','लट्टु','spinning top',''),L('व','wa','वकिल','lawyer',''),
+L('श','sha','शङ्ख','conch shell','🐚'),L('ष','ṣha','षट्कोण','hexagon',''),L('स','sa','सर्प','snake','🐍'),L('ह','ha','हात्ती','elephant','🐘'),
+L('क्ष','ksha','क्षत्री','warrior',''),L('त्र','tra','त्रिशूल','trident','🔱'),L('ज्ञ','gya','ज्ञानी','wise person','')];
+const C=(t,r,en,hex)=>({t,r,we:en,hex});
+const COL=[C('रातो','rato','red','#d62828'),C('निलो','nilo','blue','#1e5bd8'),C('पहेँलो','pahelo','yellow','#ffd60a'),C('हरियो','hariyo','green','#2a9d3a'),
+C('कालो','kalo','black','#141414'),C('सेतो','seto','white','#ffffff'),C('सुन्तले','suntale','orange','#f77f00'),C('गुलाबी','gulabi','pink','#ff6fa8'),
+C('खैरो','khairo','brown','#8b5a2b'),C('बैजनी','baijani','purple','#7b2cbf'),C('खरानी','kharani','grey','#8d8d8d')];
+const F=(t,r,en,e,d)=>({t,r,we:en,e,d});
+const FES=[F('दशैं','Dashain','Dashain','🪁','The biggest festival. We get tika and jamara from elders and fly kites.'),
+F('तिहार','Tihar','Tihar','🪔','The festival of lights. We light diyo, make marigold garlands and sisters give bhai tika.'),
+F('होली','Holi','Holi','🎨','We play with bright colours and water.'),
+F('तीज','Teej','Teej','💃','Women wear red, sing and dance.'),
+F('छठ','Chhath','Chhath','🌅','People pray to the sun at a river or pond.'),
+F('ल्होसार','Lhosar','Lhosar','🐉','New Year for Tamang, Gurung and Sherpa people.'),
+F('बुद्ध जयन्ती','Buddha Jayanti','Buddha Jayanti','🙏','Lord Buddha’s birthday. He was born in Lumbini, Nepal.'),
+F('माघे संक्रान्ति','Maghe Sankranti','Maghe Sankranti','🍠','We eat sweet potato, ghee and chaku.')];
+const FOOD=[F('दाल भात','daal bhaat','lentil soup and rice','🍛'),F('मःम','momo','dumplings','🥟'),F('सेल रोटी','sel roti','ring-shaped sweet bread','🍩'),F('रोटी','roti','flat bread','🫓'),
+F('दही','dahi','yoghurt','🥣'),F('चिया','chiya','tea','🍵'),F('दूध','dudh','milk','🥛'),F('अण्डा','anda','egg','🥚'),
+F('स्याउ','syau','apple','🍎'),F('केरा','kera','banana','🍌'),F('आँप','aanp','mango','🥭'),F('खीर','kheer','rice pudding','🍮')];
+const TOPICS=[
+{id:'vow',np:'स्वर',en:'Vowels',kind:'letter',c:'#c8102e',items:VOW,g:[4,8,13],icon:'अ आ'},
+{id:'con',np:'व्यञ्जन',en:'Consonants',kind:'letter',c:'#1f3f99',items:CON,g:[5,10,15,20,25,29,33,36],icon:'क ख'},
+{id:'col',np:'रङ',en:'Colours',kind:'colour',c:'#7b2cbf',items:COL,g:[4,8,11]},
+{id:'fes',np:'चाडपर्व',en:'Festivals',kind:'pic',c:'#d6246e',items:FES,g:[4,8],icon:'🪔'},
+{id:'food',np:'खाना',en:'Foods',kind:'pic',c:'#d97706',items:FOOD,g:[4,8,12],icon:'🥟'}];
+const TT={};
+for(const tp of TOPICS){TT[tp.id]=tp;tp.items.forEach(it=>it.tp=tp);let s=0;
+ tp.levels=tp.g.map((end,i)=>{const lv={id:tp.id+i,tp,n:i+1,items:tp.items.slice(s,end),pool:tp.items.slice(0,Math.max(end,4))};s=end;return lv});
+ tp.levels.push({id:tp.id+'all',tp,n:tp.levels.length+1,review:true,items:tp.items,pool:tp.items})}
+const TEST={id:'test',test:true};
+
+/* ---------- saved progress (this device only) ---------- */
+const KEY='nepali-sikau-v1';let S={stars:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d&&d.stars)S=d}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const got=id=>S.stars[id]||0;
+const total=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+const unlocked=lv=>lv.n===1||got(lv.tp.levels[lv.n-2].id)>0;
+
+/* ---------- sound ---------- */
+let voice=null,vNote='Checking for a Nepali voice…';
+function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/^ne/i.test(v.lang))||vs.find(v=>/^hi/i.test(v.lang))||null;
+ vNote=voice?`Sound: ${voice.lang.startsWith('ne')?'Nepali':'Hindi'} voice (${voice.name}).`:vs.length?'No Nepali or Hindi voice on this device, so sounds are spelled in English letters. Adding a Hindi or Nepali voice in the phone’s speech settings makes them sound right.':vNote;
+ const el=document.getElementById('vn');if(el)el.textContent=vNote}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else vNote='This browser cannot speak, so read the sounds aloud together.';
+function speak(text,roman){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(voice?text:roman);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=.75;speechSynthesis.speak(u)}catch(e){}}
+const sayIt=(it,full)=>speak(full&&it.w?`${it.say||it.t}, ${it.w}`:(it.say||it.t),it.r);
+let ac=null;
+function tone(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+ (ok?[660,880,1320]:[330,247]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t+i*.1;o.type='triangle';o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.16,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.25);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.3)})}catch(e){}}
+
+/* ---------- little pieces ---------- */
+const star=on=>`<svg viewBox="0 0 24 24" class="st${on?' on':''}" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>`;
+const stars=n=>[1,2,3].map(i=>star(i<=n)).join('');
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const PRAISE=['स्याबास! Well done!','राम्रो! Great job!','Wow, you got it!','धेरै राम्रो! Very good!','Super star!','You are so clever!'];
+const OOPS=['Oops! Try again','Almost! Look again','Good try! One more go'];
+let timers=[];const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function go(html){timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}app.innerHTML=html;window.scrollTo(0,0)}
+const bar=title=>{return `<div class="bar"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>${title}</h1><span class="tot">${star(1)}${total()}</span></div>`};
+const onBack=f=>{document.getElementById('back').onclick=f};
+const tpStars=tp=>tp.levels.reduce((a,l)=>a+got(l.id),0);
+const lvName=lv=>lv.review?'सबै · All of them':lv.tp.kind==='letter'?lv.items.map(x=>x.t).join(' '):`Level ${lv.n}`;
+const lvSub=lv=>lv.review?'Mixed game':lv.tp.kind==='letter'?lv.items.map(x=>x.r).join(' · '):lv.items.map(x=>x.t).join(', ');
+
+/* ---------- home ---------- */
+function bunting(){const L='अआकखगघचछजझ',cols=['#1f3f99','#ffffff','#e0283f','#2a9d3a','#ffd60a'];let f='';
+ for(let i=0;i<10;i++){const t=(i+.5)/10,x=400*t,y=14+2*(1-t)*t*70;
+ f+=`<path d="M${x-15} ${y-1} L${x+15} ${y+1} L${x} ${y+30} Z" fill="${cols[i%5]}"/><text x="${x}" y="${y+17}" text-anchor="middle" font-size="15" font-weight="800" fill="${i%5==1||i%5==4?'#7a0a1c':'#fff'}" font-family="Baloo 2,sans-serif">${L[i]}</text>`}
+ return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <path d="M0 150V96l52-38 40 26 66-56 52 50 54-34 58 40 40-26 38 20v72z" fill="#e8687c"/>
+ <path d="M158 28l52 50-30 6-12-22z" fill="#d94d63"/>
+ <path d="M0 150v-30l78-40 52 32 74-48 70 50 48-26 78 40v22z" fill="#fff"/>
+ <path d="M204 64l70 50-44-4-20-20z" fill="#e9e2ee"/><path d="M78 80l52 32-30-2z" fill="#e9e2ee"/>
+ <path d="M0 14 Q200 154 400 14" fill="none" stroke="#fff" stroke-width="2"/>${f}</svg>`}
+function home(){
+ const cards=TOPICS.map(tp=>{const got_=tpStars(tp),max=tp.levels.length*3;
+  const g=tp.kind==='colour'?COL.slice(0,4).map(c=>`<i style="width:30px;height:30px;border-radius:50%;background:${c.hex};display:inline-block"></i>`).join(''):tp.icon;
+  return `<button class="tc" style="--c:${tp.c}" data-t="${tp.id}"><div class="g">${g}</div><b>${tp.np}</b><span>${tp.en}</span>
+  <div class="pb"><i style="width:${got_/max*100}%"></i></div><div class="sc">${star(got_>0)} ${got_} of ${max} stars</div></button>`}).join('');
+ go(`<header class="hero"><div class="in"><span class="tot">${star(1)}${total()}</span><h1>नेपाली सिकौं!</h1><p>Let’s learn Nepali. Pick a game and win stars!</p></div>${bunting()}</header>
+ <div class="wrap"><h2>What shall we learn?</h2><div class="grid">${cards}
+ <button class="tc test" data-t="test"><div class="g">📝</div><b>जाँच</b><span>Practice test: 12 mixed questions</span><div class="sc" style="margin-top:auto">${stars(got('test'))}</div></button></div>
+ <div class="note"><p>Grown-ups: stars are saved on this device only. No sign-in, nothing is sent anywhere.</p><p id="vn">${esc(vNote)}</p><button id="reset">Start over (clear stars)</button></div></div>`);
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>b.dataset.t==='test'?quiz(TEST):topic(TT[b.dataset.t]));
+ const r=document.getElementById('reset');r.onclick=()=>{if(r.dataset.sure){S={stars:{}};save();home()}else{r.dataset.sure=1;r.textContent='Tap again to clear all stars'}}}
+
+/* ---------- topic: list of levels ---------- */
+function topic(tp){
+ const firstOpen=tp.levels.find(l=>unlocked(l)&&!got(l.id));
+ go(`<div class="wrap" style="--c:${tp.c}">${bar(`${tp.np} · ${tp.en}`)}
+ <div class="pb"><i style="width:${tpStars(tp)/(tp.levels.length*3)*100}%"></i></div><p class="cnt">${tpStars(tp)} of ${tp.levels.length*3} stars. Finish a level to open the next one.</p>
+ ${tp.levels.map(lv=>{const open=unlocked(lv);return `<button class="lv${lv===firstOpen?' now':''}" data-l="${lv.n-1}" ${open?'':'disabled'}><span class="n">${open?lv.n:'🔒'}</span><span class="t">${esc(lvName(lv))}<small>${esc(lvSub(lv))}</small></span><span class="s">${stars(got(lv.id))}</span></button>`}).join('')}</div>`);
+ onBack(home);
+ app.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{const lv=tp.levels[+b.dataset.l];lv.review?quiz(lv):learn(lv,0)})}
+
+/* ---------- tracing pad ---------- */
+function pad(box,letter,onGood){
+ box.innerHTML=`<div class="padw"><canvas></canvas><canvas></canvas></div><div class="row"><button class="btn sm" data-a="clr">Clear</button><button class="btn sm" data-a="help">Hide help</button><button class="btn sm go" data-a="chk">Done</button></div><p class="pmsg" aria-live="polite"></p>`;
+ const w=box.querySelector('.padw'),[g,k]=box.querySelectorAll('canvas'),msg=box.querySelector('.pmsg'),gx=g.getContext('2d'),kx=k.getContext('2d');
+ const dpr=Math.min(2,window.devicePixelRatio||1);let Z=0,help=true,drawing=false,inked=false;
+ const font=fs=>`700 ${fs}px "Baloo 2","Nirmala UI",sans-serif`;
+ function place(c){c.textAlign='left';c.textBaseline='alphabetic';let fs=Z*.75;c.font=font(fs);let m=c.measureText(letter);
+  const bw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight||Z*.6,bh=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent||Z*.6;
+  const s=Math.min(1,.74*Z/bw,.74*Z/bh);fs*=s;c.font=font(fs);m=c.measureText(letter);
+  return {x:(Z-(m.actualBoundingBoxLeft+m.actualBoundingBoxRight))/2+m.actualBoundingBoxLeft,y:(Z-(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent))/2+m.actualBoundingBoxAscent}}
+ function guide(){gx.clearRect(0,0,Z,Z);gx.strokeStyle='rgba(255,255,255,.14)';gx.lineWidth=2;gx.setLineDash([8,8]);
+  for(const y of[.2,.5,.8]){gx.beginPath();gx.moveTo(10,Z*y);gx.lineTo(Z-10,Z*y);gx.stroke()}gx.setLineDash([]);
+  if(help){const p=place(gx);gx.fillStyle='rgba(255,255,255,.24)';gx.fillText(letter,p.x,p.y)}}
+ function size(){Z=w.clientWidth-20;for(const c of[g,k]){c.width=Z*dpr;c.height=Z*dpr}gx.setTransform(dpr,0,0,dpr,0,0);kx.setTransform(dpr,0,0,dpr,0,0);inked=false;guide()}
+ size();try{document.fonts.load(font(100),letter).then(guide)}catch(e){}
+ const pos=e=>{const r=k.getBoundingClientRect();return[(e.clientX-r.left)*Z/r.width,(e.clientY-r.top)*Z/r.height]};
+ k.onpointerdown=e=>{e.preventDefault();drawing=true;try{k.setPointerCapture(e.pointerId)}catch(_){}const[x,y]=pos(e);kx.strokeStyle='#fff4b8';kx.lineWidth=Z*.065;kx.lineCap=kx.lineJoin='round';kx.beginPath();kx.moveTo(x,y);kx.lineTo(x+.1,y);kx.stroke();inked=true;msg.textContent=''};
+ k.onpointermove=e=>{if(!drawing)return;const[x,y]=pos(e);kx.lineTo(x,y);kx.stroke()};
+ k.onpointerup=k.onpointercancel=()=>{drawing=false};
+ function score(){const n=Math.round(Z),m=document.createElement('canvas');m.width=m.height=n;const mx=m.getContext('2d',{willReadFrequently:true}),p=place(mx);
+  mx.fillText(letter,p.x,p.y);const thin=mx.getImageData(0,0,n,n).data;mx.lineWidth=Z*.1;mx.lineJoin='round';mx.strokeText(letter,p.x,p.y);const fat=mx.getImageData(0,0,n,n).data;
+  mx.clearRect(0,0,n,n);mx.drawImage(k,0,0,n,n);const ink=mx.getImageData(0,0,n,n).data;let M=0,Cv=0,I=0,In=0;
+  for(let i=3;i<ink.length;i+=12){const a=thin[i]>100,b=ink[i]>60;if(a){M++;if(b)Cv++}if(b){I++;if(fat[i]>30)In++}}
+  return{cov:M?Cv/M:0,prec:I?In/I:0}}
+ let tries=0;
+ box.querySelector('[data-a=clr]').onclick=()=>{kx.clearRect(0,0,Z,Z);inked=false;msg.textContent=''};
+ box.querySelector('[data-a=help]').onclick=e=>{help=!help;e.target.textContent=help?'Hide help':'Show help';guide()};
+ box.querySelector('[data-a=chk]').onclick=()=>{if(!inked){msg.className='pmsg try';msg.textContent='Draw the letter with your finger first!';return}
+  const s=score(),ok=help?s.cov>=.42&&s.prec>=.55:s.cov>=.2&&s.prec>=.35;tries++;
+  if(ok||!help&&tries>1){msg.className='pmsg good';msg.textContent=help?pick(PRAISE)+' Beautiful writing!':'Lovely! You wrote it all by yourself!';tone(true);onGood&&onGood(tries)}
+  else{msg.className='pmsg try';msg.textContent=help?'Good try! Go over the grey letter again.':'Nice! Now try with the help on.';tone(false);if(onGood&&tries>=2)onGood(tries,true)}}}
+
+/* ---------- learn ---------- */
+function card(it){const k=it.tp.kind;
+ if(k==='letter')return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="big">${it.t}</div><div class="rom">${esc(it.r)}</div>${it.w?`<div class="wd">${it.t} — ${it.w} ${it.e} <span style="opacity:.8">(${esc(it.we)})</span></div>`:''}</div>`;
+ if(k==='colour')return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="blob" style="background:${it.hex}"></div><div class="mid">${it.t}</div><div class="rom">${esc(it.r)} · ${esc(it.we)}</div></div>`;
+ return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="emo">${it.e}</div><div class="mid">${it.t}</div><div class="rom">${esc(it.r)}${it.we!==it.r?' · '+esc(it.we):''}</div>${it.d?`<p class="desc">${esc(it.d)}</p>`:''}</div>`}
+function learn(lv,i){const it=lv.items[i],last=i===lv.items.length-1;
+ go(`<div class="wrap" style="--c:${lv.tp.c}">${bar(`Learn · ${lv.tp.np}`)}<p class="cnt">${i+1} of ${lv.items.length}</p>${card(it)}
+ ${lv.tp.kind==='letter'?`<div class="trace"><h3>Now write ${it.t} with your finger</h3><div id="pad"></div></div>`:''}
+ <div class="row"><button class="btn" id="prev" ${i?'':'disabled'}>◀ Back</button><button class="btn go" id="next">${last?'Play the game ▶':'Next ▶'}</button></div>
+ <div class="row"><button class="btn sm" id="skip">Skip to the game</button></div></div>`);
+ onBack(()=>topic(lv.tp));
+ app.querySelector('[data-say]').onclick=()=>sayIt(it,true);
+ if(lv.tp.kind==='letter')pad(document.getElementById('pad'),it.t);
+ document.getElementById('prev').onclick=()=>learn(lv,i-1);
+ document.getElementById('next').onclick=()=>last?quiz(lv):learn(lv,i+1);
+ document.getElementById('skip').onclick=()=>quiz(lv);
+ later(()=>sayIt(it,true),400)}
+
+/* ---------- quiz ---------- */
+const TYPES={letter:['hear','see'],colour:['swatch','name'],pic:['pic','word']};
+const typesOf=tp=>tp.id==='fes'?['pic','word','desc']:TYPES[tp.kind];
+const keyOf=x=>x.r.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function Q(it,type,pool){if(type==='write')return{type,it};
+ const others=shuffle(pool.filter(x=>x!==it&&keyOf(x)!==keyOf(it)&&(!x.e||x.e!==it.e)));const opts=shuffle([it,...others.slice(0,3)]);return{type,it,opts,ans:opts.indexOf(it)}}
+function makeQs(lv){let qs=[];
+ if(lv.test){for(const[id,n]of[['vow',3],['con',3],['col',2],['fes',2],['food',2]]){const tp=TT[id];for(const it of shuffle(tp.items.slice()).slice(0,n))qs.push(Q(it,pick(typesOf(tp)),tp.items))}return shuffle(qs)}
+ const tp=lv.tp;
+ if(lv.review)for(const it of shuffle(lv.items.slice()).slice(0,8))qs.push(Q(it,pick(typesOf(tp)),lv.pool));
+ else{for(const it of lv.items)for(const ty of typesOf(tp))qs.push(Q(it,ty,lv.pool));qs=shuffle(qs).slice(0,8)}
+ if(tp.kind==='letter')qs.splice(3+Math.floor(Math.random()*3),0,Q(pick(lv.items),'write'));
+ return qs}
+function prompt(q){const it=q.it,s=`<button class="spk" data-say aria-label="Listen again">${SPK}</button>`;
+ switch(q.type){
+ case'hear':return[`<div class="slate">${s.replace('spk','spk c')}<div class="rom" style="font-size:40px">“${esc(it.r)}”</div></div>`,'Which letter is this sound?'];
+ case'see':return[`<div class="slate"><div class="big">${it.t}</div></div>`,'How do you say this letter?'];
+ case'swatch':return[`<div class="slate"><div class="blob" style="background:${it.hex}"></div></div>`,'What colour is this?'];
+ case'name':return[`<div class="slate">${s}<div class="mid">${it.t}</div><div class="rom">${esc(it.r)}</div></div>`,`Find the colour ${it.t}`];
+ case'pic':return[`<div class="slate"><div class="emo">${it.e}</div></div>`,it.tp.id==='fes'?'Which festival is this?':'What is this called?'];
+ case'word':return[`<div class="slate">${s}<div class="mid">${it.t}</div><div class="rom">${esc(it.r)}</div></div>`,'Find the right picture'];
+ case'desc':return[`<div class="slate"><p class="desc" style="font-size:23px">${esc(it.d)}</p></div>`,'Which festival is this?'];
+ case'write':return['',`Write ${it.t} (${esc(it.r)})`]}}
+function optHtml(q,x){switch(q.type){
+ case'hear':return`<span class="L">${x.t}</span>`;case'see':return`<span class="R">${esc(x.r)}</span>`;
+ case'name':return`<span class="sw" style="background:${x.hex}"></span><small>${esc(x.we)}</small>`;
+ case'word':return`<span class="E">${x.e}</span>`;default:return`<span class="W">${x.t}</span><small>${esc(x.r)}</small>`}}
+function quiz(lv){const qs=makeQs(lv);let qi=0,first=0;const tp=lv.tp;
+ const title=lv.test?'Practice test':`Game · ${tp.np}`,backTo=()=>lv.test?home():topic(tp);
+ function show(){const q=qs[qi];let wrong=false,lock=false;const[p,h]=prompt(q);
+  go(`<div class="wrap" style="--c:${(tp||q.it.tp).c}">${bar(title)}<div class="qbar"><i style="width:${qi/qs.length*100}%"></i></div><p class="cnt">Question ${qi+1} of ${qs.length} · ${star(1)} ${first}</p>
+  ${p}<h2 class="qh">${h}</h2>${q.type==='write'?'<div id="pad"></div>':`<div class="opts">${q.opts.map((x,i)=>`<button class="opt" data-i="${i}" aria-label="${esc(x.we||x.r)}">${optHtml(q,x)}</button>`).join('')}</div>`}<p class="fb" aria-live="polite"></p></div>`);
+  onBack(backTo);const fb=app.querySelector('.fb');
+  const sp=app.querySelector('[data-say]');if(sp)sp.onclick=()=>sayIt(q.it);
+  if(['hear','name','word'].includes(q.type))later(()=>sayIt(q.it),400);
+  const good=()=>{lock=true;if(!wrong)first++;fb.className='fb good';fb.textContent=pick(PRAISE);tone(true);later(()=>sayIt(q.it),350);later(next,1600)};
+  if(q.type==='write'){pad(document.getElementById('pad'),q.it.t,(tries,skip)=>{if(lock)return;if(tries>1)wrong=true;
+   if(skip){const b=document.createElement('button');b.className='btn go';b.textContent='Next ▶';b.onclick=()=>{lock=true;next()};fb.replaceChildren(b)}else good()});return}
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(lock)return;
+   if(+b.dataset.i===q.ans){b.classList.add('ok');good()}else{wrong=true;b.classList.add('no');b.disabled=true;fb.className='fb try';fb.textContent=pick(OOPS);tone(false)}})}
+ function next(){qi++;qi<qs.length?show():finish()}
+ function finish(){const r=first/qs.length,n=r>=.9?3:r>=.6?2:1,prev=got(lv.id);S.stars[lv.id]=Math.max(prev,n);save();
+  const nx=!lv.test&&tp.levels[lv.n];
+  const head=n===3?'स्याबास! Perfect!':n===2?'राम्रो! Great work!':'Well done!';
+  go(`<div class="wrap done"><div class="stars">${stars(n)}</div><h1>${head}</h1><p>You got ${first} of ${qs.length} right first time.</p>
+  <p>${n<3?'Play again to win more stars!':'You are a Nepali star!'}${nx&&prev===0?' A new level is open!':''}</p>
+  <div class="row">${nx?`<button class="btn go" id="nx">Next level ▶</button>`:''}<button class="btn" id="again">Play again</button><button class="btn" id="out">${lv.test?'Home':'All levels'}</button></div></div>`);
+  tone(true);later(()=>speak(n===3?'स्याबास!':'राम्रो!',n===3?'Perfect!':'Well done!'),500);
+  if(nx)document.getElementById('nx').onclick=()=>nx.review?quiz(nx):learn(nx,0);
+  document.getElementById('again').onclick=()=>quiz(lv);document.getElementById('out').onclick=backTo}
+ show()}
+
+home();
+}
+</script>
+</body>
+</html>
