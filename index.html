@@ -222,7 +222,7 @@ function topic(tp){
 
 /* ---------- tracing pad ---------- */
 function pad(box,letter,onGood){
- box.innerHTML=`<div class="padw"><canvas></canvas><canvas></canvas></div><div class="row"><button class="btn sm" data-a="clr">Clear</button><button class="btn sm" data-a="help">Hide help</button><button class="btn sm go" data-a="chk">Done</button></div><p class="pmsg" aria-live="polite"></p>`;
+ box.innerHTML=`<div class="padw"><canvas></canvas><canvas></canvas></div><div class="row"><button class="btn sm" data-a="clr">Clear</button><button class="btn sm" data-a="help">Hide help</button><button class="btn go" data-a="chk">Done ✓</button></div><p class="pmsg" aria-live="polite"></p>`;
  const w=box.querySelector('.padw'),[g,k]=box.querySelectorAll('canvas'),msg=box.querySelector('.pmsg'),gx=g.getContext('2d'),kx=k.getContext('2d');
  const dpr=Math.min(2,window.devicePixelRatio||1);let Z=0,help=true,drawing=false,inked=false;
  const font=fs=>`700 ${fs}px "Baloo 2","Nirmala UI",sans-serif`;
@@ -247,9 +247,9 @@ function pad(box,letter,onGood){
  let tries=0;
  box.querySelector('[data-a=clr]').onclick=()=>{kx.clearRect(0,0,Z,Z);inked=false;msg.textContent=''};
  box.querySelector('[data-a=help]').onclick=e=>{help=!help;e.target.textContent=help?'Hide help':'Show help';guide()};
- box.querySelector('[data-a=chk]').onclick=()=>{if(!inked){msg.className='pmsg try';msg.textContent='Draw the letter with your finger first!';return}
+ box.querySelector('[data-a=chk]').onclick=e=>{if(e.currentTarget.disabled)return;if(!inked){msg.className='pmsg try';msg.textContent='Draw the letter with your finger first!';return}
   const s=score(),ok=help?s.cov>=.42&&s.prec>=.55:s.cov>=.2&&s.prec>=.35;tries++;
-  if(ok||!help&&tries>1){msg.className='pmsg good';msg.textContent=help?pick(PRAISE)+' Beautiful writing!':'Lovely! You wrote it all by yourself!';tone(true);onGood&&onGood(tries)}
+  if(ok||!help&&tries>1){msg.className='pmsg good';msg.textContent=help?pick(PRAISE)+' Beautiful writing!':'Lovely! You wrote it all by yourself!';tone(true);if(onGood){e.currentTarget.disabled=true;onGood(tries)}}
   else{msg.className='pmsg try';msg.textContent=help?'Good try! Go over the grey letter again.':'Nice! Now try with the help on.';tone(false);if(onGood&&tries>=2)onGood(tries,true)}}}
 
 /* ---------- learn ---------- */
@@ -258,15 +258,17 @@ function card(it){const k=it.tp.kind;
  if(k==='colour')return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="blob" style="background:${it.hex}"></div><div class="mid">${it.t}</div><div class="rom">${esc(it.r)} · ${esc(it.we)}</div></div>`;
  return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="emo">${it.e}</div><div class="mid">${it.t}</div><div class="rom">${esc(it.r)}${it.we!==it.r?' · '+esc(it.we):''}</div>${it.d?`<p class="desc">${esc(it.d)}</p>`:''}</div>`}
 function learn(lv,i){const it=lv.items[i],last=i===lv.items.length-1;
+ const letter=lv.tp.kind==='letter',fwd=()=>last?quiz(lv):learn(lv,i+1);
  go(`<div class="wrap" style="--c:${lv.tp.c}">${bar(`Learn · ${lv.tp.np}`)}<p class="cnt">${i+1} of ${lv.items.length}</p>${card(it)}
- ${lv.tp.kind==='letter'?`<div class="trace"><h3>Now write ${it.t} with your finger</h3><div id="pad"></div></div>`:''}
- <div class="row"><button class="btn" id="prev" ${i?'':'disabled'}>◀ Back</button><button class="btn go" id="next">${last?'Play the game ▶':'Next ▶'}</button></div>
- <div class="row"><button class="btn sm" id="skip">Skip to the game</button></div></div>`);
+ ${letter?`<div class="trace"><h3>Write ${it.t} with your finger, then tap Done</h3><div id="pad"></div></div>`:`<div class="row"><button class="btn go" id="next">${last?'Play the game ▶':'Next ▶'}</button></div>`}
+ <div class="row">${i?'<button class="btn sm" id="prev">◀ Back</button>':''}<button class="btn sm" id="skip">Skip to the game</button></div></div>`);
  onBack(()=>topic(lv.tp));
  app.querySelector('[data-say]').onclick=()=>sayIt(it,true);
- if(lv.tp.kind==='letter')pad(document.getElementById('pad'),it.t);
- document.getElementById('prev').onclick=()=>learn(lv,i-1);
- document.getElementById('next').onclick=()=>last?quiz(lv):learn(lv,i+1);
+ if(letter)pad(document.getElementById('pad'),it.t,(tries,skip)=>{const m=app.querySelector('.pmsg');
+  if(skip){m.className='pmsg good';m.textContent='Good try! Let’s do the next one.';app.querySelector('[data-a=chk]').disabled=true}
+  if(m&&!skip)m.textContent+=last?' Now let’s play!':' Next letter…';later(fwd,1800)});
+ else document.getElementById('next').onclick=fwd;
+ if(i)document.getElementById('prev').onclick=()=>learn(lv,i-1);
  document.getElementById('skip').onclick=()=>quiz(lv);
  later(()=>sayIt(it,true),400)}
 
