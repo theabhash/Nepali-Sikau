@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nepali learning games</title>
 <meta name="claude:search" content="A child-friendly game for learning Nepali: vowels (swar), consonants (vyanjan), numbers 1 to 20, colours, festivals and foods. Children hear each letter or word, trace letters and numbers with a finger on a chalk slate, answer picture quizzes to earn stars, see whole letter and number charts, and print writing sheets. Bright crimson, blue and marigold, like a school alphabet chart with prayer-flag bunting.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="नेपाली सिकौं">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -379,6 +385,7 @@ function quiz(lv){const qs=makeQs(lv);let qi=0,first=0;const tp=lv.tp;
  show()}
 
 home();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
