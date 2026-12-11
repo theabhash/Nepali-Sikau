@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nepali learning games</title>
-<meta name="claude:search" content="A child-friendly game for learning Nepali: vowels (swar), consonants (vyanjan), colours, festivals and foods. Children hear each letter or word, trace letters with a finger on a chalk slate, and answer picture quizzes to earn stars and unlock short levels. Bright crimson, blue and marigold, like a school alphabet chart with prayer-flag bunting.">
+<meta name="claude:search" content="A child-friendly game for learning Nepali: vowels (swar), consonants (vyanjan), numbers 1 to 20, colours, festivals and foods. Children hear each letter or word, trace letters and numbers with a finger on a chalk slate, answer picture quizzes to earn stars, see whole letter and number charts, and print writing sheets. Bright crimson, blue and marigold, like a school alphabet chart with prayer-flag bunting.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,26 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .hero>svg{display:block;width:100%;height:150px}
 h2{font-size:26px;line-height:1.15;margin:22px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:620px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ch{font-size:22px;margin:14px 0 8px}
+.chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cell{border:2px solid var(--line);border-radius:14px;background:var(--card);min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;line-height:1.1}
+.cell b{font-size:clamp(28px,7.5vw,40px);font-weight:700;line-height:1.2}
+.cell span{font-size:15px}
+.cell small{font-size:13px;color:var(--soft)}
+.cell.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 25%,var(--card))}
+.dots{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:140px;margin:10px auto 2px}
+.dots i{width:20px;height:20px;border-radius:50%;background:var(--gold);box-shadow:inset 0 -3px 0 #c98a00}
+.dots.lg{max-width:210px;gap:10px;margin:14px auto}
+.dots.lg i{width:32px;height:32px}
+.sheet{margin-top:14px;background:#fff;color:#111;border-radius:12px;padding:12px;border:2px solid var(--line)}
+.sheet h2{font-size:22px;margin:0 0 10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.sheet .nm{font-size:16px;font-weight:500}
+.srow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-bottom:4px;break-inside:avoid}
+.srow span{aspect-ratio:1;border:1px solid #bbb;border-top:2px solid #777;display:grid;place-items:center;font-size:clamp(18px,5.5vw,38px);font-weight:700;line-height:1}
+.srow .m{background:#fff3c4}
+.srow .tr{color:#cfcfcf}
+@media print{@page{margin:12mm}body{background:#fff}.noprint{display:none!important}.wrap{max-width:none;padding:0}.sheet{border:0;padding:0;margin:0}.srow span{font-size:30pt}}
 .tc{display:flex;flex-direction:column;text-align:left;border:3px solid var(--c);background:var(--card);border-radius:22px;padding:12px 14px 14px;min-height:170px}
 .tc .g{font-size:46px;line-height:1.1;font-weight:800;color:var(--c);height:58px;display:flex;align-items:center;gap:6px}
 .tc b{font-size:26px;line-height:1.1}
@@ -142,8 +161,13 @@ F('माघे संक्रान्ति','Maghe Sankranti','Maghe Sankran
 const FOOD=[F('दाल भात','daal bhaat','lentil soup and rice','🍛'),F('मःम','momo','dumplings','🥟'),F('सेल रोटी','sel roti','ring-shaped sweet bread','🍩'),F('रोटी','roti','flat bread','🫓'),
 F('दही','dahi','yoghurt','🥣'),F('चिया','chiya','tea','🍵'),F('दूध','dudh','milk','🥛'),F('अण्डा','anda','egg','🥚'),
 F('स्याउ','syau','apple','🍎'),F('केरा','kera','banana','🍌'),F('आँप','aanp','mango','🥭'),F('खीर','kheer','rice pudding','🍮')];
+const NUM='१ २ ३ ४ ५ ६ ७ ८ ९ १० ११ १२ १३ १४ १५ १६ १७ १८ १९ २०'.split(' '),
+ NW='एक दुई तीन चार पाँच छ सात आठ नौ दश एघार बाह्र तेह्र चौध पन्ध्र सोह्र सत्र अठार उन्नाइस बीस'.split(' '),
+ NR='ek dui tin char paanch chha saat aath nau das eghaara baahra tehra chaudha pandhra sohra satra athaara unnaais bees'.split(' ');
+const NUMS=NUM.map((t,i)=>({t,r:NR[i],n:i+1,nw:NW[i],say:NW[i],we:String(i+1),w:''}));
 const TOPICS=[
 {id:'vow',np:'स्वर',en:'Vowels',kind:'letter',c:'#c8102e',items:VOW,g:[4,8,13],icon:'अ आ'},
+{id:'num',np:'अंक',en:'Numbers 1–20',kind:'number',c:'#0f7f86',items:NUMS,g:[5,10,15,20],icon:'१ २ ३'},
 {id:'con',np:'व्यञ्जन',en:'Consonants',kind:'letter',c:'#1f3f99',items:CON,g:[5,10,15,20,25,29,33,36],icon:'क ख'},
 {id:'col',np:'रङ',en:'Colours',kind:'colour',c:'#7b2cbf',items:COL,g:[4,8,11]},
 {id:'fes',np:'चाडपर्व',en:'Festivals',kind:'pic',c:'#d6246e',items:FES,g:[4,8],icon:'🪔'},
@@ -186,8 +210,9 @@ function go(html){timers.forEach(clearTimeout);timers=[];try{speechSynthesis.can
 const bar=title=>{return `<div class="bar"><button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>${title}</h1><span class="tot">${star(1)}${total()}</span></div>`};
 const onBack=f=>{document.getElementById('back').onclick=f};
 const tpStars=tp=>tp.levels.reduce((a,l)=>a+got(l.id),0);
-const lvName=lv=>lv.review?'सबै · All of them':lv.tp.kind==='letter'?lv.items.map(x=>x.t).join(' '):`Level ${lv.n}`;
-const lvSub=lv=>lv.review?'Mixed game':lv.tp.kind==='letter'?lv.items.map(x=>x.r).join(' · '):lv.items.map(x=>x.t).join(', ');
+const writes=tp=>tp&&(tp.kind==='letter'||tp.kind==='number');
+const lvName=lv=>lv.review?'सबै · All of them':writes(lv.tp)?lv.items.map(x=>x.t).join(' '):`Level ${lv.n}`;
+const lvSub=lv=>lv.review?'Mixed game':writes(lv.tp)?lv.items.map(x=>x.r).join(' · '):lv.items.map(x=>x.t).join(', ');
 
 /* ---------- home ---------- */
 function bunting(){const L='अआकखगघचछजझ',cols=['#1f3f99','#ffffff','#e0283f','#2a9d3a','#ffd60a'];let f='';
@@ -206,10 +231,36 @@ function home(){
   <div class="pb"><i style="width:${got_/max*100}%"></i></div><div class="sc">${star(got_>0)} ${got_} of ${max} stars</div></button>`}).join('');
  go(`<header class="hero"><div class="in"><span class="tot">${star(1)}${total()}</span><h1>नेपाली सिकौं!</h1><p>Let’s learn Nepali. Pick a game and win stars!</p></div>${bunting()}</header>
  <div class="wrap"><h2>What shall we learn?</h2><div class="grid">${cards}
- <button class="tc test" data-t="test"><div class="g">📝</div><b>जाँच</b><span>Practice test: 12 mixed questions</span><div class="sc" style="margin-top:auto">${stars(got('test'))}</div></button></div>
+ <button class="tc test" data-t="test"><div class="g">📝</div><b>जाँच</b><span>Practice test: 12 mixed questions</span><div class="sc" style="margin-top:auto">${stars(got('test'))}</div></button>
+ <button class="tc" style="--c:#c8102e" data-x="letters"><div class="g">क</div><b>अक्षर</b><span>All letters on one page</span></button>
+ <button class="tc" style="--c:#0f7f86" data-x="numbers"><div class="g">१२</div><b>अंक</b><span>Numbers 1–20 on one page</span></button>
+ <button class="tc" style="--c:#1f3f99" data-x="print"><div class="g">✏️</div><b>कापी</b><span>Print sheets to write on paper</span></button></div>
  <div class="note"><p>Grown-ups: stars are saved on this device only. No sign-in, nothing is sent anywhere.</p><p id="vn">${esc(vNote)}</p><button id="reset">Start over (clear stars)</button></div></div>`);
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>b.dataset.t==='test'?quiz(TEST):topic(TT[b.dataset.t]));
+ app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>({letters:chartL,numbers:chartN,print:()=>sheets('vow')})[b.dataset.x]());
  const r=document.getElementById('reset');r.onclick=()=>{if(r.dataset.sure){S={stars:{}};save();home()}else{r.dataset.sure=1;r.textContent='Tap again to clear all stars'}}}
+
+/* ---------- charts: everything on one page ---------- */
+const cell=it=>`<button class="cell" data-k="${it.tp.id}:${it.tp.items.indexOf(it)}"><b>${it.t}</b>${it.nw?`<span>${it.nw}</span>`:''}<small>${esc(it.nw?it.n:it.r)}</small></button>`;
+function wireCells(){app.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{const[t,i]=b.dataset.k.split(':');app.querySelectorAll('.cell.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');sayIt(TT[t].items[+i])})}
+function chartL(){go(`<div class="wrap">${bar('अक्षर · All letters')}<p class="cnt">Tap a letter to hear it.</p>
+ <h2 class="ch">स्वर · Vowels</h2><div class="chart">${VOW.map(cell).join('')}</div>
+ <h2 class="ch">व्यञ्जन · Consonants</h2><div class="chart">${CON.map(cell).join('')}</div></div>`);onBack(home);wireCells()}
+function chartN(){go(`<div class="wrap">${bar('अंक · Numbers 1–20')}<p class="cnt">Tap a number to hear it.</p>
+ <div class="chart num">${NUMS.map(cell).join('')}</div></div>`);onBack(home);wireCells()}
+
+/* ---------- printable writing sheets ---------- */
+function sheets(id){const tp=TT[id];
+ go(`<div class="wrap"><div class="noprint">${bar('कापी · Print and write')}
+ <p class="cnt">Pick a sheet, print it, then copy the dark letter and trace the grey ones with a pencil.</p>
+ <div class="row">${['vow','con','num'].map(x=>`<button class="btn sm${x===id?' go':''}" data-s="${x}">${TT[x].np} · ${TT[x].en}</button>`).join('')}</div>
+ <div class="row"><button class="btn go" id="pr">Print this sheet</button></div>
+ <p class="cnt">If nothing happens, open nepali-sikau.pages.dev in Safari or Chrome and print from there (iPad: Share, then Print).</p></div>
+ <section class="sheet"><h2><span>${tp.np} · ${tp.en}</span><span class="nm">Name: ______________</span></h2>
+ ${tp.items.map(it=>`<div class="srow"><span class="m">${it.t}</span>${`<span class="tr">${it.t}</span>`.repeat(4)}<span></span><span></span><span></span></div>`).join('')}</section></div>`);
+ onBack(home);
+ app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>sheets(b.dataset.s));
+ document.getElementById('pr').onclick=()=>{try{window.print()}catch(e){}}}
 
 /* ---------- topic: list of levels ---------- */
 function topic(tp){
@@ -255,10 +306,11 @@ function pad(box,letter,onGood){
 /* ---------- learn ---------- */
 function card(it){const k=it.tp.kind;
  if(k==='letter')return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="big">${it.t}</div><div class="rom">${esc(it.r)}</div>${it.w?`<div class="wd">${it.t} — ${it.w} ${it.e} <span style="opacity:.8">(${esc(it.we)})</span></div>`:''}</div>`;
+ if(k==='number')return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="big">${it.t}</div><div class="rom">${it.nw} · ${esc(it.r)} · ${it.n}</div>${dots(it.n)}</div>`;
  if(k==='colour')return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="blob" style="background:${it.hex}"></div><div class="mid">${it.t}</div><div class="rom">${esc(it.r)} · ${esc(it.we)}</div></div>`;
  return `<div class="slate"><button class="spk" data-say aria-label="Listen">${SPK}</button><div class="emo">${it.e}</div><div class="mid">${it.t}</div><div class="rom">${esc(it.r)}${it.we!==it.r?' · '+esc(it.we):''}</div>${it.d?`<p class="desc">${esc(it.d)}</p>`:''}</div>`}
 function learn(lv,i){const it=lv.items[i],last=i===lv.items.length-1;
- const letter=lv.tp.kind==='letter',fwd=()=>last?quiz(lv):learn(lv,i+1);
+ const letter=writes(lv.tp),fwd=()=>last?quiz(lv):learn(lv,i+1);
  go(`<div class="wrap" style="--c:${lv.tp.c}">${bar(`Learn · ${lv.tp.np}`)}<p class="cnt">${i+1} of ${lv.items.length}</p>${card(it)}
  ${letter?`<div class="trace"><h3>Write ${it.t} with your finger, then tap Done</h3><div id="pad"></div></div>`:`<div class="row"><button class="btn go" id="next">${last?'Play the game ▶':'Next ▶'}</button></div>`}
  <div class="row">${i?'<button class="btn sm" id="prev">◀ Back</button>':''}<button class="btn sm" id="skip">Skip to the game</button></div></div>`);
@@ -266,29 +318,31 @@ function learn(lv,i){const it=lv.items[i],last=i===lv.items.length-1;
  app.querySelector('[data-say]').onclick=()=>sayIt(it,true);
  if(letter)pad(document.getElementById('pad'),it.t,(tries,skip)=>{const m=app.querySelector('.pmsg');
   if(skip){m.className='pmsg good';m.textContent='Good try! Let’s do the next one.';app.querySelector('[data-a=chk]').disabled=true}
-  if(m&&!skip)m.textContent+=last?' Now let’s play!':' Next letter…';later(fwd,1800)});
+  if(m&&!skip)m.textContent+=last?' Now let’s play!':' Next one…';later(fwd,1800)});
  else document.getElementById('next').onclick=fwd;
  if(i)document.getElementById('prev').onclick=()=>learn(lv,i-1);
  document.getElementById('skip').onclick=()=>quiz(lv);
  later(()=>sayIt(it,true),400)}
 
 /* ---------- quiz ---------- */
-const TYPES={letter:['hear','see'],colour:['swatch','name'],pic:['pic','word']};
+const dots=n=>`<div class="dots">${'<i></i>'.repeat(n)}</div>`;
+const TYPES={letter:['hear','see'],number:['hear','see','count'],colour:['swatch','name'],pic:['pic','word']};
 const typesOf=tp=>tp.id==='fes'?['pic','word','desc']:TYPES[tp.kind];
 const keyOf=x=>x.r.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function Q(it,type,pool){if(type==='write')return{type,it};
  const others=shuffle(pool.filter(x=>x!==it&&keyOf(x)!==keyOf(it)&&(!x.e||x.e!==it.e)));const opts=shuffle([it,...others.slice(0,3)]);return{type,it,opts,ans:opts.indexOf(it)}}
 function makeQs(lv){let qs=[];
- if(lv.test){for(const[id,n]of[['vow',3],['con',3],['col',2],['fes',2],['food',2]]){const tp=TT[id];for(const it of shuffle(tp.items.slice()).slice(0,n))qs.push(Q(it,pick(typesOf(tp)),tp.items))}return shuffle(qs)}
+ if(lv.test){for(const[id,n]of[['vow',2],['con',3],['num',2],['col',2],['fes',1],['food',2]]){const tp=TT[id];for(const it of shuffle(tp.items.slice()).slice(0,n))qs.push(Q(it,pick(typesOf(tp)),tp.items))}return shuffle(qs)}
  const tp=lv.tp;
  if(lv.review)for(const it of shuffle(lv.items.slice()).slice(0,8))qs.push(Q(it,pick(typesOf(tp)),lv.pool));
  else{for(const it of lv.items)for(const ty of typesOf(tp))qs.push(Q(it,ty,lv.pool));qs=shuffle(qs).slice(0,8)}
- if(tp.kind==='letter')qs.splice(3+Math.floor(Math.random()*3),0,Q(pick(lv.items),'write'));
+ if(writes(tp))qs.splice(3+Math.floor(Math.random()*3),0,Q(pick(lv.items),'write'));
  return qs}
 function prompt(q){const it=q.it,s=`<button class="spk" data-say aria-label="Listen again">${SPK}</button>`;
  switch(q.type){
- case'hear':return[`<div class="slate">${s.replace('spk','spk c')}<div class="rom" style="font-size:40px">“${esc(it.r)}”</div></div>`,'Which letter is this sound?'];
- case'see':return[`<div class="slate"><div class="big">${it.t}</div></div>`,'How do you say this letter?'];
+ case'hear':return[`<div class="slate">${s.replace('spk','spk c')}<div class="rom" style="font-size:40px">“${esc(it.r)}”</div></div>`,`Which ${it.n?'number':'letter'} is this sound?`];
+ case'see':return[`<div class="slate"><div class="big">${it.t}</div></div>`,`How do you say this ${it.n?'number':'letter'}?`];
+ case'count':return[`<div class="slate">${dots(it.n).replace('"dots"','"dots lg"')}</div>`,'How many dots? Count them!'];
  case'swatch':return[`<div class="slate"><div class="blob" style="background:${it.hex}"></div></div>`,'What colour is this?'];
  case'name':return[`<div class="slate">${s}<div class="mid">${it.t}</div><div class="rom">${esc(it.r)}</div></div>`,`Find the colour ${it.t}`];
  case'pic':return[`<div class="slate"><div class="emo">${it.e}</div></div>`,it.tp.id==='fes'?'Which festival is this?':'What is this called?'];
@@ -296,7 +350,7 @@ function prompt(q){const it=q.it,s=`<button class="spk" data-say aria-label="Lis
  case'desc':return[`<div class="slate"><p class="desc" style="font-size:23px">${esc(it.d)}</p></div>`,'Which festival is this?'];
  case'write':return['',`Write ${it.t} (${esc(it.r)})`]}}
 function optHtml(q,x){switch(q.type){
- case'hear':return`<span class="L">${x.t}</span>`;case'see':return`<span class="R">${esc(x.r)}</span>`;
+ case'hear':case'count':return`<span class="L">${x.t}</span>`;case'see':return`<span class="R">${esc(x.r)}</span>`;
  case'name':return`<span class="sw" style="background:${x.hex}"></span><small>${esc(x.we)}</small>`;
  case'word':return`<span class="E">${x.e}</span>`;default:return`<span class="W">${x.t}</span><small>${esc(x.r)}</small>`}}
 function quiz(lv){const qs=makeQs(lv);let qi=0,first=0;const tp=lv.tp;

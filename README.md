@@ -3,7 +3,10 @@
 A small, child-friendly web app for learning Nepali step by step:
 
 - स्वर (vowels) and व्यञ्जन (consonants): hear each letter, see its sound, and trace it with a finger
+- अंक (numbers 1–20): hear, trace and count
 - रङ (colours), चाडपर्व (festivals) and खाना (foods), with picture games
+- All letters on one page and numbers 1–20 on one page (tap to hear)
+- Printable writing sheets for vowels, consonants and numbers
 - Stars, a progress bar for each topic, levels that unlock one by one, and a mixed practice test
 
 It is a single `index.html` with no build step. Open it in a browser, or serve the folder with any static web server.
